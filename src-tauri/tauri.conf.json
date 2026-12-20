@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pomodoro",
+  "version": "2.0.0",
+  "identifier": "com.zifangsky.pomodoro",
+  "build": {
+    "beforeBuildCommand": "node scripts/build-renderer.mjs",
+    "beforeDevCommand": "node scripts/build-renderer.mjs",
+    "frontendDist": "../renderer"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "番茄钟",
+        "width": 300,
+        "height": 340,
+        "minWidth": 96,
+        "minHeight": 40,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "center": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "shortDescription": "Lightweight Pomodoro desktop widget",
+    "longDescription": "A frameless, transparent, always-on-top Pomodoro widget for Windows, rebuilt in Rust with Tauri and React 18.",
+    "category": "Utility",
+    "copyright": "Copyright © 2026 zifangsky",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ]
+      }
+    }
+  }
+}

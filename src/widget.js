@@ -571,6 +571,24 @@ function Pomodoro() {
   const onDragStart = React.useCallback(
     (event) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+      // Tauri 桌面壳：交给系统原生 startDragging，避免透明窗口每帧移动时频闪。
+      // 原 Electron / 浏览器路径没有 startDrag，继续走下面的指针拖动实现。
+      const nativeShell = window.pomodoroShell;
+      if (nativeShell && typeof nativeShell.startDrag === 'function') {
+        const target = event.target;
+        if (target && target.closest) {
+          if (target.closest('.dshp-pill')) {
+            if (target.closest('.dshp-pill-hint')) return;
+          } else if (target.closest('button, input')) {
+            return;
+          }
+        }
+        if (event.cancelable) event.preventDefault();
+        nativeShell.startDrag();
+        return;
+      }
+
       const node = rootRef.current;
       if (!node) return;
 
