@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""生成 Electron 应用图标 assets/icon.ico 与托盘图标 assets/tray.png。
+"""生成应用图标与托盘图标，同时写入 assets/ 与 src-tauri/icons/。
 
 配色跟 DSH 主题走：近黑的品牌色圆角方块 + 白色进度环。
 用 4 倍超采样再缩回来，避免圆角锯齿。
@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
+TAURI_ICONS = HERE / "src-tauri" / "icons"
 
 BG = (15, 17, 21, 255)  # --dsw-alias-brand-primary（浅色主题 #0f1115）
 TRACK = (255, 255, 255, 72)  # 白色 28%
@@ -38,12 +39,13 @@ def render(size: int) -> Image.Image:
 
 
 def main() -> None:
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    sizes = [16, 24, 32, 48, 64, 128, 256]
-    render(256).save(ASSETS / "icon.ico", sizes=[(s, s) for s in sizes])
-    render(32).save(ASSETS / "tray.png")
-    render(256).save(ASSETS / "icon.png")
-    print(f"图标已生成 -> {ASSETS}")
+    for out_dir in (ASSETS, TAURI_ICONS):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        sizes = [16, 24, 32, 48, 64, 128, 256]
+        render(256).save(out_dir / "icon.ico", sizes=[(s, s) for s in sizes])
+        render(32).save(out_dir / "tray.png")
+        render(256).save(out_dir / "icon.png")
+    print(f"图标已生成 -> {ASSETS} / {TAURI_ICONS}")
 
 
 if __name__ == "__main__":

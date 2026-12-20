@@ -1,9 +1,11 @@
 # 依赖
 node_modules/
 
-# 构建产物（renderer/ 由 build.mjs 生成，dist/ 由 electron-builder 生成）
+# 构建产物
 renderer/
 dist/
+src-tauri/target/
+src-tauri/gen/
 
 # 测试临时目录
 .dom-test/
